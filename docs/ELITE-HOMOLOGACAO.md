@@ -6,7 +6,7 @@ Itens 5, 6, 7, 8, 10, 11, 12, 13, 14 e 15. Produção não alterada. Marca, hero
 - Sitemap, dados estruturados, metadados e preload; domínio canônico Render mantido até validar DNS/TLS e redirecionamento.
 - Mapa atual continua ilustrativo: malha oficial IBGE e geometrias regionais ainda precisam ser obtidas/validadas; não alegar precisão cartográfica.
 - Imagens originais mantidas: 6 fotográficas e 15 SVG. Substituição fotográfica uniforme ainda pendente.
-- Fontes 619 KB ainda pendentes de extração WOFF2 e medição. Testes reais de navegador, contraste, performance, cabeçalhos HTTP e segurança pendentes.
+- Fontes binárias separadas do CSS: 618.515 para 348 bytes de CSS. Sora TTF e Inter WOFF2 originais preservados; conversão/subsetting e medição real ainda pendentes. Testes reais de navegador, contraste, performance, cabeçalhos HTTP e segurança pendentes.
 - Google Search Console depende de propriedade verificada. Não alegar indexação ou ranking.
-- Painel privado e métricas reais: nenhum script de rastreamento/armazenamento foi ativado; não publicar painel em hospedagem estática pública. Definir acesso autenticado e base legal antes de coleta.
+- Painel privado: protótipo local HTML separado, preenchimento manual de métricas agregadas e exportação CSV, sem rede ou dados pessoais. Para métricas reais, nenhum script de rastreamento/armazenamento foi ativado; não publicar painel em hospedagem estática pública. Definir acesso autenticado e base legal antes de coleta.
 - Revisão humana jurídica de páginas novas antes de produção. Sem promessa de resultado, captação indevida ou aconselhamento individual automatizado. Fontes: https://www.oab.org.br/leisnormas/legislacao/provimentos/205-2021 ; https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia_orientativo_cookies_e_protecao_de_dados_pessoais ; https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais .
