@@ -18,3 +18,9 @@ Itens 5, 6, 7, 8, 10, 11, 12, 13, 14 e 15. Produção não alterada. Marca, hero
 - CSP por meta na homepage limita recursos, formulários, objetos e conexões; mantém unsafe-inline para compatibilidade com código atual. Não equivale à aplicação de cabeçalhos HTTP nem auditoria de segurança completa. Cabeçalhos Render dependem de configuração da hospedagem: https://render.com/docs/static-site-headers .
 - Melhorados alvos de interação, foco, menu de largura intermediária e mensagens sem JavaScript. Removidas duas perguntas frequentes repetidas.
 - Nenhuma mudança em produção, nenhum rastreamento, nenhuma contratação. Testes públicos não concluídos.
+
+## Registro de encerramento desta rodada
+- Referências estáticas absolutas locais de todas as 36 páginas comparadas ao inventário Git: nenhuma referência inexistente encontrada. Testes de anchors, interações e visual em navegador ainda necessários.
+- Quinze novas imagens fotográficas conceituais foram preparadas em WebP fora do repositório, pacote VFA_Elite_15_Imagens_Conceituais.zip. O envio binário ao GitHub não foi confirmado; as páginas continuam usando os SVG existentes. Uma capa de alta resolução e 14 miniaturas recortadas de prancha; revisar qualidade para capas grandes antes de produção.
+- Render retornou dados de transferência de banda (soma dos cinco pontos: 33,640327367 MB, último intervalo incompleto) e nenhuma série de contagem de requisições ou latência, consulta 09/12/2026 18:42–23:05 UTC. Painel local atualizado, sem rastreamento ou sincronização automática. Banda não equivale a visitantes.
+- Chromium de teste indisponível; nenhuma inspeção visual concluída. Não publicar sem homologação e revisão jurídica humana.
