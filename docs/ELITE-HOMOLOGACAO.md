@@ -24,3 +24,7 @@ Itens 5, 6, 7, 8, 10, 11, 12, 13, 14 e 15. Produção não alterada. Marca, hero
 - Quinze novas imagens fotográficas conceituais foram preparadas em WebP fora do repositório, pacote VFA_Elite_15_Imagens_Conceituais.zip. O envio binário ao GitHub não foi confirmado; as páginas continuam usando os SVG existentes. Uma capa de alta resolução e 14 miniaturas recortadas de prancha; revisar qualidade para capas grandes antes de produção.
 - Render retornou dados de transferência de banda (soma dos cinco pontos: 33,640327367 MB, último intervalo incompleto) e nenhuma série de contagem de requisições ou latência, consulta 09/12/2026 18:42–23:05 UTC. Painel local atualizado, sem rastreamento ou sincronização automática. Banda não equivale a visitantes.
 - Chromium de teste indisponível; nenhuma inspeção visual concluída. Não publicar sem homologação e revisão jurídica humana.
+
+## Preparação para publicação autorizada
+- 15 WebP enviados ao GitHub e associados ao catálogo; páginas temáticas atualizadas. Quatorze são recortes de prancha com resolução limitada, exibidos como recursos ilustrativos, não fotografias reais. Revisar em telas maiores.
+- Publicação autorizada em 09/12/2026, sujeita às verificações técnicas possíveis. Permanecem pendentes validação de navegador, API IBGE, Search Console e revisão jurídica humana periódica. Nenhuma coleta de dados ativada.
