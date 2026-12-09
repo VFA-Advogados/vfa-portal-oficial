@@ -10,3 +10,11 @@ Itens 5, 6, 7, 8, 10, 11, 12, 13, 14 e 15. Produção não alterada. Marca, hero
 - Google Search Console depende de propriedade verificada. Não alegar indexação ou ranking.
 - Painel privado: protótipo local HTML separado, preenchimento manual de métricas agregadas e exportação CSV, sem rede ou dados pessoais. Para métricas reais, nenhum script de rastreamento/armazenamento foi ativado; não publicar painel em hospedagem estática pública. Definir acesso autenticado e base legal antes de coleta.
 - Revisão humana jurídica de páginas novas antes de produção. Sem promessa de resultado, captação indevida ou aconselhamento individual automatizado. Fontes: https://www.oab.org.br/leisnormas/legislacao/provimentos/205-2021 ; https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia_orientativo_cookies_e_protecao_de_dados_pessoais ; https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais .
+
+## Segunda rodada de homologação
+- Auditoria estática: 36 páginas com título, description e canonical, sem IDs duplicados ou erros de sintaxe dos scripts inline; todos os elementos img examinados possuem atributo alt. Isso não substitui teste de navegador.
+- Consulta HTTPS à homepage www.vfaadvogados.com.br respondeu; domínio raiz, páginas internas, robots, sitemap e redirecionamentos não confirmados. Manter canonical Render até validação completa. Search Console exige verificação de propriedade e token legítimo.
+- VF&A National: adicionado carregamento opcional da API IBGE v3 por região, validação das geometrias e controles por teclado, com alternativa local. Resposta real da API não confirmada neste ambiente. Não declarar mapa oficial validado antes de testar a origem.
+- CSP por meta na homepage limita recursos, formulários, objetos e conexões; mantém unsafe-inline para compatibilidade com código atual. Não equivale à aplicação de cabeçalhos HTTP nem auditoria de segurança completa. Cabeçalhos Render dependem de configuração da hospedagem: https://render.com/docs/static-site-headers .
+- Melhorados alvos de interação, foco, menu de largura intermediária e mensagens sem JavaScript. Removidas duas perguntas frequentes repetidas.
+- Nenhuma mudança em produção, nenhum rastreamento, nenhuma contratação. Testes públicos não concluídos.
