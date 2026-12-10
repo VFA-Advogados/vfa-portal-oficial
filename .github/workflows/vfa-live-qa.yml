@@ -23,14 +23,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Instalar ferramentas de auditoria
+      - name: Preparar ambiente npm isolado
         run: |
-          npm install --no-save --no-package-lock playwright@1.51.1 @axe-core/playwright@4.10.2 lighthouse@12.5.1
-          npx playwright install --with-deps chromium firefox webkit
+          cd qa
+          npm init -y
+      - name: Instalar ferramentas de auditoria
+        id: dependencies
+        working-directory: qa
+        run: npm install --no-save --no-package-lock playwright@1.57.0 @axe-core/playwright@4.14.1 lighthouse@12.5.1
+      - name: Instalar navegadores
+        id: browsers
+        working-directory: qa
+        run: npx --no-install playwright install --with-deps chromium firefox webkit
       - name: Testar interface no dominio oficial
         run: node qa/live-browser-audit.mjs
       - name: Lighthouse - desempenho real sintetico desktop e mobile
-        if: always()
+        if: always() && steps.dependencies.outcome == 'success'
         shell: bash
         run: |
           mkdir -p qa-results
@@ -39,7 +47,7 @@ jobs:
             for attempt in 1 2 3; do
               opts=()
               if [ "$profile" = desktop ]; then opts+=(--preset=desktop); fi
-              npx --no-install lighthouse "https://www.vfaadvogados.com.br/?qa=$attempt-$profile" "${opts[@]}" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="qa-results/lighthouse-$profile-$attempt.json" --chrome-flags="--headless --no-sandbox" --quiet || echo "Falha Lighthouse $profile $attempt"
+              ./qa/node_modules/.bin/lighthouse "https://www.vfaadvogados.com.br/?qa=$attempt-$profile" "${opts[@]}" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="qa-results/lighthouse-$profile-$attempt.json" --chrome-flags="--headless --no-sandbox" --quiet || echo "Falha Lighthouse $profile $attempt"
             done
           done
       - name: Registrar indicadores medidos no resumo
@@ -49,6 +57,7 @@ jobs:
           node --input-type=module <<'JS'
           import fs from 'node:fs';
           const dir='qa-results';
+          fs.mkdirSync(dir,{recursive:true});
           const rows=['# VF&A — Auditoria sintética do domínio oficial','Dispositivos emulados; não certifica aparelhos físicos.',''];
           if(fs.existsSync(dir+'/browser-report.json')){
             const r=JSON.parse(fs.readFileSync(dir+'/browser-report.json'));
