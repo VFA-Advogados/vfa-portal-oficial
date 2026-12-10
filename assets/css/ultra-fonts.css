@@ -1,3 +1,8 @@
 /* Sora and Inter, SIL OFL 1.1, see fonts-OFL.txt */
 @font-face{font-family:Sora;src:url('/assets/fonts/sora-variable.ttf') format('truetype');font-weight:100 800;font-style:normal;font-display:swap}
 @font-face{font-family:Inter;src:url('/assets/fonts/inter-variable.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+
+/* VF&A — padrão editorial de alinhamento, 10/12/2026 */
+:is(main,#inicio,.section,footer,dialog) p:not(:is(.eyebrow,.tag,.meta,.kicker,.vfa-map-sr,.vfa-memorial-label,.vfa-memorial-role,.vfa-memorial-date,.vfa-memorial-close,.vfa-memorial-family,.signature,.date,.result,[role="status"],[aria-live],[id="area-count"],[id="region-note"])),main :is(article,section,.card,.note,.elite-card) li:not(:is(nav li,header li,[role="tablist"] li)){text-align:justify!important;text-align-last:start;text-justify:inter-word;hyphens:auto;overflow-wrap:break-word}
+/* Preserve a hierarquia visual dos elementos de interface e as assinaturas. */
+.vfa-memorial-label,.vfa-memorial-role,.vfa-memorial-date,.vfa-memorial-close,.vfa-memorial-family,.tribute .signature{text-align:center!important}
