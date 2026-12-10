@@ -16,11 +16,11 @@ concurrency:
 jobs:
   audit:
     if: github.event.repository.visibility == 'public'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
       - name: Preparar ambiente npm isolado
@@ -43,13 +43,15 @@ jobs:
         run: |
           mkdir -p qa-results
           export CHROME_PATH="$(command -v google-chrome || command -v chromium)"
+          failures=0
           for profile in mobile desktop; do
             for attempt in 1 2 3; do
               opts=()
               if [ "$profile" = desktop ]; then opts+=(--preset=desktop); fi
-              ./qa/node_modules/.bin/lighthouse "https://www.vfaadvogados.com.br/?qa=$attempt-$profile" "${opts[@]}" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="qa-results/lighthouse-$profile-$attempt.json" --chrome-flags="--headless --no-sandbox" --quiet || echo "Falha Lighthouse $profile $attempt"
+              ./qa/node_modules/.bin/lighthouse "https://www.vfaadvogados.com.br/?qa=$attempt-$profile" "${opts[@]}" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="qa-results/lighthouse-$profile-$attempt.json" --chrome-flags="--headless --no-sandbox" --quiet || { echo "Falha Lighthouse $profile $attempt"; failures=$((failures+1)); }
             done
           done
+          test "$failures" -eq 0
       - name: Registrar indicadores medidos no resumo
         if: always()
         shell: bash
@@ -75,8 +77,9 @@ jobs:
           JS
       - name: Guardar evidencias com retencao minima
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: vfa-auditoria-publica
           path: qa-results/
-          retention-days: 1
+          retention-days: 7
+          if-no-files-found: error
