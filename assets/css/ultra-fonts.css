@@ -6,3 +6,11 @@
 :is(main,#inicio,.section,footer,dialog) p:not(:is(.eyebrow,.tag,.meta,.kicker,.vfa-map-sr,.vfa-memorial-label,.vfa-memorial-role,.vfa-memorial-date,.vfa-memorial-close,.vfa-memorial-family,.signature,.date,.result,[role="status"],[aria-live],[id="area-count"],[id="region-note"])),main :is(article,section,.card,.note,.elite-card) li:not(:is(nav li,header li,[role="tablist"] li)){text-align:justify!important;text-align-last:start;text-justify:inter-word;hyphens:auto;overflow-wrap:break-word}
 /* Preserve a hierarquia visual dos elementos de interface e as assinaturas. */
 .vfa-memorial-label,.vfa-memorial-role,.vfa-memorial-date,.vfa-memorial-close,.vfa-memorial-family,.tribute .signature{text-align:center!important}
+
+/* VF&A — alinhamento editorial reforçado v2: blocos estáticos e conteúdo dinâmico */
+:is(main,#inicio,.section,footer,dialog) :is(p,blockquote,dd,figcaption):not(:is(.eyebrow,.elite-label,.tag,.meta,.kicker,.vfa-map-sr,.vfa-memorial-label,.vfa-memorial-role,.vfa-memorial-date,.vfa-memorial-close,.vfa-memorial-family,.signature,.date,.result,[role="status"],[aria-live])),main li:not(:is(nav li,[role="tablist"] li,.filterbar li)),main :is(.bubble,.description,.legal-copy),#elite-scenario-result p,.footer .legal,.footer .legal p{ text-align:justify!important;text-align-last:start!important;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;word-spacing:normal }
+/* Rótulos e controles não devem ter palavras esticadas. */
+:is(nav,header) :is(a,button),main :is(label,summary,select,option,optgroup),footer .contact-data,.footer .footergrid p:has(.contact-data),.footer .footergrid p:has(br){text-align:start!important;text-align-last:auto!important;hyphens:none;-webkit-hyphens:none;word-spacing:normal}
+#elite-scenario-result p{max-width:100%;margin-inline:0;line-height:1.65}
+#elite-scenario,#elite-scenario option,#elite-scenario optgroup{ text-align:start!important;direction:ltr }
+#memorial-fundadores .vfa-memorial-header,#memorial-fundadores .vfa-memorial-label,#memorial-fundadores .vfa-memorial-role,#memorial-fundadores .vfa-memorial-date,#memorial-fundadores .vfa-memorial-close,#memorial-fundadores .vfa-memorial-family,main .tribute .signature{text-align:center!important;text-align-last:center!important;hyphens:none}
