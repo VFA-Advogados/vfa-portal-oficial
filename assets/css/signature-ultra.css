@@ -6,3 +6,19 @@ header{background:radial-gradient(ellipse at 20% 5%,#bd4244,#8d2028 58%,#5c141a)
 
 /* Opções 02 e 03 aprovadas */
 header{background:linear-gradient(145deg,#b63a3c 0%,#aa3032 48%,#782129 100%)!important}header img[src*='/assets/brand/assinatura-']{filter:none!important;aspect-ratio:191/56!important;object-fit:contain!important;height:auto!important;max-height:none!important}footer{background:linear-gradient(145deg,#262127 0%,#171419 70%,#111014 100%)!important;border-bottom:4px solid #aa3032}
+
+/* VF&A — Elegância Institucional Premium: extensão discreta às páginas internas. */
+:root{--vfa-gold:#c8a45a;--vfa-gold-soft:#c8a45a44}
+body{background-image:repeating-linear-gradient(115deg,#ffffff02 0px,#ffffff02 1px,transparent 1px,transparent 6px)!important}
+header{border-bottom:2px solid #c8a45a!important;border-image:linear-gradient(90deg,#9c7839,#c8a45a 35%,#dfc78a 50%,#c8a45a 65%,#9c7839) 1!important}
+main :is(.hero,.elite-hero,.card,.elite-card,.panel,.calc){border-color:#c8a45a35!important;box-shadow:0 8px 24px #0002;transition:border-color .2s,box-shadow .2s}
+main :is(.card,.elite-card,.panel,.calc):hover{border-color:#c8a45a88!important;box-shadow:0 10px 28px #0004}
+main :is(.eyebrow,.elite-label){color:#d5ba83!important}
+main :is(.hero,.elite-hero) h1::after{content:"";display:block;width:44px;height:2px;margin-top:16px;background:linear-gradient(90deg,#c8a45a,#c8a45a15)}
+main .vfa-portrait img{outline:1px solid #c8a45a66;outline-offset:3px}
+main .vfa-profile-experience{color:#e3ca93!important;background:#76292e;border:1px solid #c8a45a66}
+main :is(.btn,.elite-btn):hover{box-shadow:0 0 14px #c8a45a1c;border-color:#c8a45a}
+main details{border-color:#c8a45a44!important}main summary::marker{color:#c8a45a}
+footer{border-top:2px solid #c8a45a!important}footer a:hover{color:#e3ca93!important}
+:is(a,button,summary):focus-visible{outline-color:#dfc78a!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
