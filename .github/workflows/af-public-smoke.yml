@@ -1,0 +1,52 @@
+name: AF - verificacao externa
+on:
+  push:
+    branches: [af-digital-experience-2-homologacao]
+    paths: ['.github/workflows/af-public-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Verificar HTTPS, indexacao e sitemap
+        run: |
+          python3 - <<'PY'
+          import urllib.request as u, xml.etree.ElementTree as E, re, json, concurrent.futures, hashlib
+          base='https://andre-fort-advocacia.onrender.com'
+          def get(path):
+              with u.urlopen(u.Request(base+path,headers={'User-Agent':'AF-public-audit/1.0'}),timeout=25) as r:
+                  return r.status,r.headers,r.read(),r.url
+          errors=[]
+          for p in ['/','/robots.txt','/sitemap.xml','/assets/brand/AF-Carmim-Aprovado.png','/af-experience-2.css']:
+              try:
+                  status,h,b,url=get(p)
+                  print(json.dumps(dict(path=p,status=status,final=url,content_type=h.get('Content-Type'),robots=h.get('X-Robots-Tag'),bytes=len(b)),ensure_ascii=False))
+                  if p=='/':
+                      s=b.decode()
+                      assert 'HOMOLOGAÇÃO INTERNA' not in s
+                      assert 'index,follow,max-image-preview:large' in s
+                      assert 'af-experience-2.css' in s
+                  if p.endswith('.png'):
+                      assert hashlib.sha256(b).hexdigest()=='136441d027b5371fa152488959c93b971bad0f01e7fbb995d8e54ba3ccd6afcf'
+                  if p=='/robots.txt': print(b.decode())
+                  if p=='/sitemap.xml': urls=[x.text for x in E.fromstring(b).iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+              except Exception as e: errors.append((p,str(e)))
+          def test(url):
+              try:
+                  assert url.startswith(base+'/')
+                  status,h,b,final=get(url[len(base):])
+                  s=b.decode()
+                  tags=re.findall(r'<meta[^>]*name=["\']robots["\'][^>]*>',s,re.I)
+                  assert not any('noindex' in t.lower() for t in tags)
+                  assert 'noindex' not in (h.get('X-Robots-Tag') or '').lower()
+                  return dict(url=url,status=status,indexable=True)
+              except Exception as e:return dict(url=url,error=str(e))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+              for result in pool.map(test,globals().get('urls',[])):
+                  print(json.dumps(result,ensure_ascii=False))
+                  if 'error' in result:errors.append(result)
+          print('ERRORS',json.dumps(errors,ensure_ascii=False))
+          assert not errors
+          PY
