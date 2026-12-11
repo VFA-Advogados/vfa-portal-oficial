@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://andre-fort-advocacia.onrender.com/sitemap.xml
