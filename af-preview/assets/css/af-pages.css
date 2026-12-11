@@ -16,3 +16,6 @@
   main .editorial-cover{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:16/9!important;margin:0 0 16px!important;overflow:hidden!important;background-size:cover!important;background-position:center!important}
   main h1,main h2,main h3,main p,main li{overflow-wrap:break-word}
 }
+
+/* Matriz AF aprovada: mesmo PNG, sem redesenho. */
+header{background:#A00012!important}header>a:first-child{display:block;max-width:100%;flex-shrink:1}header img{display:block!important;width:min(370px,100%)!important;height:auto!important;max-height:155px!important;aspect-ratio:2000/840!important;object-fit:contain!important;filter:none!important;transform:none!important;opacity:1!important;background:#A00012!important}@media(max-width:650px){header img{width:min(300px,80vw)!important;max-height:126px!important}}
