@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://andrefortadvocacia.com.br/sitemap.xml
