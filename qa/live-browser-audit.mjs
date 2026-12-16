@@ -14,7 +14,7 @@ const cases=[
  ['android-430',chromium,{...devices['Pixel 7'],viewport:{width:430,height:932}}],
  ['mobile-320',chromium,{viewport:{width:320,height:640},isMobile:true,hasTouch:true}]
 ];
-const pages=['/','/memorial/paul-henry-bueno-fort.html','/equipe/andre-fort.html','/equipe/vania-fort.html','/defesa-lei-maria-da-penha.html'];
+const pages=['/','/memorial/paul-henry-bueno-fort.html','/advocacia-criminal-cuiaba.html','/equipe/vania-fort.html','/defesa-lei-maria-da-penha.html'];
 const report={date:new Date().toISOString(),base,method:'Synthetic live-browser measurements; mobile devices emulated; not field data',cases:[],links:[]};
 const safe=s=>s.replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'')||'home';
 for(const [name,engine,options] of cases){
@@ -59,7 +59,7 @@ for(const [name,engine,options] of cases){
 }
 try{
  const xml=await (await fetch(base+'/sitemap.xml')).text();
- const urls=[...new Set([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname).concat(pages,['/andre/','/vania/']))];
+ const urls=[...new Set([...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname).concat(pages,['/vania/']))];
  for(const route of urls){try{const r=await fetch(base+route,{redirect:'follow',signal:AbortSignal.timeout(15000)});report.links.push({route,status:r.status,final:r.url,ok:r.ok});await r.body?.cancel()}catch(e){report.links.push({route,ok:false,error:String(e)})}}
 }catch(e){report.links.push({ok:false,error:String(e)})}
 await fs.writeFile(path.join(dir,'browser-report.json'),JSON.stringify(report,null,2));
