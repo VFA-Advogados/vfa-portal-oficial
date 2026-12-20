@@ -1,0 +1,30 @@
+/* AF — Soberano 14F Signature Digital, matriz institucional homologada em 19/12/2026.
+   A arte é extraída diretamente do formulário aprovado, sem redesenho. */
+:root{--af-signature-carmim:#6A0110;--af-signature-ouro:#B28A4A;--af-signature-goldlight:#F4D78C;--af-red:#6A0110;--af-wine:#6A0110;--af-gold:#B28A4A}
+body header,body .header,body footer,body .footer{background:var(--af-signature-carmim)!important;color:#fff!important}
+body header,body .header{border-bottom:1px solid var(--af-signature-ouro)!important}
+body footer,body .footer{border-top:1px solid var(--af-signature-ouro)!important;border-bottom:0!important}
+body header>a:first-child,body .header .brand,body .footer .brand,body .af-signature-footer-brand{background:transparent!important}
+body header img[src*="af-header.svg"],body header img[src*="AF-Signature-Digital-14F"],body .header .brand img,body .footer .brand img,body .af-signature-footer-brand img{background:var(--af-signature-carmim)!important;display:block!important;aspect-ratio:1100/462!important;object-fit:contain!important;filter:none!important;opacity:1!important;transform:none!important}
+body header:not(.header)>a:first-child{display:block;flex:0 1 390px;min-width:0;max-width:100%}
+body header:not(.header)>a:first-child img{width:min(390px,100%)!important;height:auto!important;max-height:164px!important;max-width:100%!important}
+body header:not(.header) nav{align-items:center;gap:10px;color:#F4D78C}
+body header:not(.header) nav a{color:#fff!important}
+body .header #vfa-primary-nav,body .header .nav,body .header nav,body .header .menu{background:var(--af-signature-carmim)!important}
+body .header .progress{background:var(--af-signature-carmim)!important}
+body .header .progress #progress{background:var(--af-signature-goldlight)!important}
+body .header .btn:not(.out),body .header #vfa-primary-nav .btn{background:var(--af-signature-goldlight)!important;color:var(--af-signature-carmim)!important;border-color:var(--af-signature-goldlight)!important}
+body .header .btn:not(.out):hover{background:#fff!important;color:var(--af-signature-carmim)!important}
+body .header .menu{border:1px solid var(--af-signature-ouro)!important;color:#fff!important}
+body footer p,body footer span,body .footer p,body .footer .legal{color:#F5E9D8!important}
+body footer a,body .footer a{color:var(--af-signature-goldlight)!important}
+body footer a:hover,body .footer a:hover{color:#fff!important;text-decoration:underline}
+body .footer .legal{border-top:1px solid #B28A4A80!important}
+body .footer .brand img{width:min(340px,100%)!important;height:auto!important}
+body footer.af-signature-inner-footer{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:24px 5%!important}
+body .af-signature-footer-brand{flex:0 1 300px;max-width:100%;display:block}
+body .af-signature-footer-brand img{width:100%!important;height:auto!important;max-width:300px!important}
+body .af-signature-footer-info{flex:1 1 400px;min-width:0;line-height:1.7;font-size:14px}
+body .af-mobile-nav{background:var(--af-signature-carmim)!important;border-top:1px solid var(--af-signature-ouro)!important}
+body .af-mobile-nav a{color:var(--af-signature-goldlight)!important}
+@media(max-width:650px){body header:not(.header){justify-content:center;gap:8px;padding:12px 5%!important}body header:not(.header)>a:first-child{flex:0 1 320px}body header:not(.header)>a:first-child img{width:100%!important;max-height:134px!important}body header:not(.header) nav{justify-content:center;gap:6px;font-size:13px}body footer.af-signature-inner-footer{gap:12px}body .af-signature-footer-brand{flex:0 1 260px}body .af-signature-footer-info{flex:1 1 100%}}
